@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "spec_version": "1.0-rc4",
+    "description": "Mutating operations other than genesis COMMIT require an existing Memory Object."
+  },
+  "vectors": [
+    {
+      "id": "V-12-FAIL-GENESIS-DELETE",
+      "description": "Gate 4 rejects DELETE when no prior Commit Record exists.",
+      "gates_expected": {
+        "gate_1_syntax": true,
+        "gate_2_integrity": true,
+        "gate_3_schema": true,
+        "gate_4_protocol": false
+      },
+      "inputs": {
+        "schema_def": {
+          "$id": "personal/delete-target",
+          "version": "1.0",
+          "fields": {}
+        },
+        "candidate_record": {
+          "namespace": "personal/delete-target",
+          "operation": "DELETE",
+          "schemaVersion": "1.0",
+          "agent": "agent_007",
+          "timestamp": "2026-01-01T12:00:05.000Z",
+          "oldState": null,
+          "newState": "sha256:76623642457015aac7fc623fcc95f84e1c21cb5a629f58acc9a66a5d14751db7"
+        },
+        "candidate_state": null,
+        "prior_record": null
+      }
+    },
+    {
+      "id": "V-13-FAIL-GENESIS-REDACT",
+      "description": "Gate 4 rejects REDACT when no prior Commit Record exists.",
+      "gates_expected": {
+        "gate_1_syntax": true,
+        "gate_2_integrity": true,
+        "gate_3_schema": true,
+        "gate_4_protocol": false
+      },
+      "inputs": {
+        "schema_def": {
+          "$id": "personal/redact-target",
+          "version": "1.0",
+          "fields": {}
+        },
+        "candidate_record": {
+          "namespace": "personal/redact-target",
+          "operation": "REDACT",
+          "schemaVersion": "1.0",
+          "agent": "agent_007",
+          "timestamp": "2026-01-01T12:00:06.000Z",
+          "oldState": null,
+          "newState": "sha256:b0a8a83867ca5a041cc1878ab36e551c22b907c4204ad84931558a49da252368",
+          "policyContext": {
+            "reason": "erasure",
+            "policyRef": "POL-001"
+          }
+        },
+        "candidate_state": null,
+        "prior_record": null
+      }
+    }
+  ]
+}
