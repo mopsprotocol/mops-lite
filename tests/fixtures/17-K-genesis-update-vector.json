@@ -1,0 +1,28 @@
+{
+  "id": "V-11-FAIL-GENESIS-UPDATE",
+  "description": "Gate 4 rejects an UPDATE when no prior Commit Record exists.",
+  "gates_expected": {
+    "gate_1_syntax": true,
+    "gate_2_integrity": true,
+    "gate_3_schema": true,
+    "gate_4_protocol": false
+  },
+  "inputs": {
+    "schema_def": {
+      "$id": "OPSDB/TEST/v1",
+      "version": "1.0",
+      "fields": {}
+    },
+    "candidate_record": {
+      "namespace": "OPSDB/TEST",
+      "operation": "UPDATE",
+      "schemaVersion": "1.0",
+      "agent": "agent_007",
+      "timestamp": "2026-01-01T12:00:04.000Z",
+      "oldState": null,
+      "newState": "sha256:3527cb799591b1e221ffff2ccf80c094fe5c55bcef9140008feb21dadc93e6c2"
+    },
+    "candidate_state": {},
+    "prior_record": null
+  }
+}

@@ -1,0 +1,391 @@
+[
+  {
+    "expected": {
+      "commitId": "sha256:4339eb8d1722f8beffe8ab87039727980d346d9929bf7021dc90dae008ff5eba",
+      "commitRecord": {
+        "agent": "agent:reference",
+        "namespace": "demo",
+        "newState": "sha256:1700c95a18c3463f98d55993786318807b7762d90bb0b5050fcc4edcbbb44330",
+        "oldState": null,
+        "operation": "COMMIT",
+        "schemaVersion": "auto/demo/note:1/v1",
+        "timestamp": "2026-01-01T00:00:00.000Z"
+      },
+      "schemaDef": {
+        "$id": "auto/demo/note:1/v1",
+        "fields": {
+          "text": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "version": "auto/demo/note:1/v1"
+      },
+      "state": {
+        "text": "Hello"
+      }
+    },
+    "id": "zero-config-ingestion",
+    "priorId": null,
+    "request": {
+      "agent": "agent:reference",
+      "key": "note:1",
+      "namespace": "demo",
+      "payload": {
+        "text": "Hello"
+      },
+      "sanitize": false,
+      "timestamp": "2026-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "expected": {
+      "commitId": "sha256:422b2e3c666addfba975c9f156a7d037ab1adf23e89ccb2444a7f2c2ec3e5985",
+      "commitRecord": {
+        "agent": "agent:companion",
+        "namespace": "personal/health/stress",
+        "newState": "sha256:ca444c8c84681bb62a0e401906d82d5e9c5a07ac95d9feb9e03ecbf27294ebd9",
+        "oldState": null,
+        "operation": "COMMIT",
+        "provenance": {
+          "confidence": 0.89,
+          "model": "model-a"
+        },
+        "schemaVersion": "1.0",
+        "timestamp": "2026-01-01T00:00:00.000Z"
+      },
+      "schemaDef": {
+        "$id": "inline/1.0",
+        "fields": {
+          "stressLevel": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "version": "1.0"
+      },
+      "state": {
+        "stressLevel": "high"
+      }
+    },
+    "id": "normative-firewall-a",
+    "priorId": null,
+    "request": {
+      "agent": "agent:companion",
+      "key": "current",
+      "namespace": "personal/health/stress",
+      "payload": {
+        "stressLevel": "high"
+      },
+      "provenance": {
+        "confidence": 0.89,
+        "model": "model-a"
+      },
+      "sanitize": false,
+      "schema_version": "1.0",
+      "timestamp": "2026-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "expected": {
+      "commitId": "sha256:a8abda3aea0cd3ade81dd6e408a21a14547ee88ddf61681ce026066559e79281",
+      "commitRecord": {
+        "agent": "agent:companion",
+        "namespace": "personal/health/stress",
+        "newState": "sha256:ca444c8c84681bb62a0e401906d82d5e9c5a07ac95d9feb9e03ecbf27294ebd9",
+        "oldState": null,
+        "operation": "COMMIT",
+        "provenance": {
+          "confidence": 0.11,
+          "model": "model-b"
+        },
+        "schemaVersion": "1.0",
+        "timestamp": "2026-01-01T00:00:00.000Z"
+      },
+      "schemaDef": {
+        "$id": "inline/1.0",
+        "fields": {
+          "stressLevel": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "version": "1.0"
+      },
+      "state": {
+        "stressLevel": "high"
+      }
+    },
+    "id": "normative-firewall-b",
+    "priorId": null,
+    "request": {
+      "agent": "agent:companion",
+      "key": "current",
+      "namespace": "personal/health/stress",
+      "payload": {
+        "stressLevel": "high"
+      },
+      "provenance": {
+        "confidence": 0.11,
+        "model": "model-b"
+      },
+      "sanitize": false,
+      "schema_version": "1.0",
+      "timestamp": "2026-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "expected": {
+      "commitId": "sha256:a774077f2c5db5e079f73af5556373c3eec933af1eff7f3a2ca15c9cf6a557bd",
+      "commitRecord": {
+        "agent": "agent:writer",
+        "namespace": "personal/document",
+        "newState": "sha256:81a617bb586f69cc89b50ea454c97bb0c1a8da3f6197ce02bf26b2023de544d6",
+        "oldState": null,
+        "operation": "COMMIT",
+        "schemaVersion": "1.0",
+        "timestamp": "2026-01-01T00:00:00.000Z"
+      },
+      "schemaDef": {
+        "$id": "inline/1.0",
+        "fields": {
+          "revision": {
+            "required": true,
+            "type": "integer"
+          },
+          "status": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "version": "1.0"
+      },
+      "state": {
+        "revision": 1,
+        "status": "active"
+      }
+    },
+    "id": "chain-genesis",
+    "priorId": null,
+    "request": {
+      "agent": "agent:writer",
+      "key": "primary",
+      "namespace": "personal/document",
+      "payload": {
+        "revision": 1,
+        "status": "active"
+      },
+      "sanitize": false,
+      "schema_version": "1.0",
+      "timestamp": "2026-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "expected": {
+      "commitId": "sha256:741ac19f58fd4e93b318ebb044842c4238f2b434ecba1eff8fce2fbfd19db9ad",
+      "commitRecord": {
+        "agent": "agent:writer",
+        "namespace": "personal/document",
+        "newState": "sha256:c61140c9b701101a44a0c322da4a6c4ebbbad51f1209f1324f6dbf33367ec2cc",
+        "oldState": "sha256:81a617bb586f69cc89b50ea454c97bb0c1a8da3f6197ce02bf26b2023de544d6",
+        "operation": "UPDATE",
+        "schemaVersion": "1.0",
+        "timestamp": "2026-01-01T00:00:01.000Z"
+      },
+      "schemaDef": {
+        "$id": "inline/1.0",
+        "fields": {
+          "revision": {
+            "required": true,
+            "type": "integer"
+          },
+          "status": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "version": "1.0"
+      },
+      "state": {
+        "revision": 2,
+        "status": "active"
+      }
+    },
+    "id": "chain-update",
+    "priorId": "chain-genesis",
+    "request": {
+      "agent": "agent:writer",
+      "key": "primary",
+      "namespace": "personal/document",
+      "operation": "UPDATE",
+      "payload": {
+        "revision": 2,
+        "status": "active"
+      },
+      "sanitize": false,
+      "schema_version": "1.0",
+      "timestamp": "2026-01-01T00:00:01.000Z"
+    }
+  },
+  {
+    "expected": {
+      "commitId": "sha256:7c845b690d07f8c88ca5010c3833eabaadd959bd577d47f4889b3f1c998e1ceb",
+      "commitRecord": {
+        "agent": "user:owner",
+        "namespace": "personal/document",
+        "newState": "sha256:de53bfcff979d95ad573ffa5b85006e0504e75a170b43f4295747d758a0e8c7b",
+        "oldState": "sha256:c61140c9b701101a44a0c322da4a6c4ebbbad51f1209f1324f6dbf33367ec2cc",
+        "operation": "REDACT",
+        "policyContext": {
+          "policyRef": "POL-ERASURE-001",
+          "reason": "user-requested erasure"
+        },
+        "schemaVersion": "1.0",
+        "timestamp": "2026-01-01T00:00:02.000Z"
+      },
+      "schemaDef": {
+        "$id": "inline/1.0",
+        "fields": {
+          "revision": {
+            "required": true,
+            "type": "integer"
+          },
+          "status": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "version": "1.0"
+      },
+      "state": null
+    },
+    "id": "chain-redaction",
+    "priorId": "chain-update",
+    "request": {
+      "agent": "user:owner",
+      "key": "primary",
+      "namespace": "personal/document",
+      "operation": "REDACT",
+      "payload": null,
+      "policy_context": {
+        "policyRef": "POL-ERASURE-001",
+        "reason": "user-requested erasure"
+      },
+      "sanitize": false,
+      "schema_version": "1.0",
+      "timestamp": "2026-01-01T00:00:02.000Z"
+    }
+  },
+  {
+    "expected": {
+      "commitId": "sha256:457328359c99b910e45cb1980b55fe562d535ddcf3fcee3d268706dc1c8f835a",
+      "commitRecord": {
+        "agent": "agent:coercer",
+        "namespace": "personal/coercion",
+        "newState": "sha256:3969a78fa3b746d0355be58888ccf26ef8917fe65b0be738063e011c5a49ad16",
+        "oldState": null,
+        "operation": "COMMIT",
+        "schemaVersion": "auto/personal/coercion/current/v1",
+        "timestamp": "2026-01-01T00:00:00.000Z"
+      },
+      "schemaDef": {
+        "$id": "auto/personal/coercion/current/v1",
+        "fields": {
+          "count": {
+            "required": true,
+            "type": "integer"
+          },
+          "enabled": {
+            "required": true,
+            "type": "boolean"
+          }
+        },
+        "version": "auto/personal/coercion/current/v1"
+      },
+      "state": {
+        "count": 7,
+        "enabled": true
+      }
+    },
+    "id": "auto-schema-coercion",
+    "priorId": null,
+    "request": {
+      "agent": "agent:coercer",
+      "key": "current",
+      "namespace": "personal/coercion",
+      "payload": {
+        "count": "7",
+        "enabled": "true"
+      },
+      "sanitize": false,
+      "schema_def": {
+        "$id": "auto/personal/coercion/current/v1",
+        "fields": {
+          "count": {
+            "required": true,
+            "type": "integer"
+          },
+          "enabled": {
+            "required": true,
+            "type": "boolean"
+          }
+        },
+        "version": "auto/personal/coercion/current/v1"
+      },
+      "schema_version": "auto/personal/coercion/current/v1",
+      "timestamp": "2026-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "expected": {
+      "commitId": "sha256:5d34dcbe5b78bfdde4f9868cc43576023a4246574da8e2d7207794360d883c3f",
+      "commitRecord": {
+        "agent": "agent:jcs",
+        "namespace": "conformance/cnf",
+        "newState": "sha256:68a8fdcdc1c810683e3ce5b69ed354f0351f45c332af60a286e1316fdd625643",
+        "oldState": null,
+        "operation": "COMMIT",
+        "schemaVersion": "1.0",
+        "timestamp": "2026-01-01T00:00:00.000Z"
+      },
+      "schemaDef": {
+        "$id": "inline/1.0",
+        "fields": {
+          "small": {
+            "required": true,
+            "type": "number"
+          },
+          "": {
+            "required": true,
+            "type": "string"
+          },
+          "😀": {
+            "required": true,
+            "type": "string"
+          }
+        },
+        "version": "1.0"
+      },
+      "state": {
+        "small": 1e-07,
+        "": "bmp",
+        "😀": "supplementary"
+      }
+    },
+    "id": "jcs-key-number-edge",
+    "priorId": null,
+    "request": {
+      "agent": "agent:jcs",
+      "key": "edge",
+      "namespace": "conformance/cnf",
+      "payload": {
+        "small": 1e-07,
+        "": "bmp",
+        "😀": "supplementary"
+      },
+      "sanitize": false,
+      "schema_version": "1.0",
+      "timestamp": "2026-01-01T00:00:00.000Z"
+    }
+  }
+]
