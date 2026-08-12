@@ -6,6 +6,11 @@ import tempfile
 from pathlib import Path
 from typing import Dict, Optional, Union
 
+if not __debug__:
+    raise RuntimeError(
+        "Golden Path verification requires assertions; rerun Python without -O."
+    )
+
 from mops_lite import MOPSLiteClient
 from mops_lite.hashing import commit_id, compute_state_hash
 
@@ -162,7 +167,7 @@ def _run(db_path: Path) -> None:
     print("QUERY    OK  authoritative State verified")
     print("HISTORY  OK  2 ordered Commit Records verified")
     print("REJECT   INVALID / SchemaError")
-    print("IMMUTABLE OK  State and history unchanged after rejection")
+    print("UNCHANGED OK  State and history unchanged after rejection")
     print("Golden Path completed successfully")
 
 

@@ -11,29 +11,36 @@ The package under test is pinned to the released MOPS-Lite v0.1.0 commit:
 
 ## Clean installation
 
-MOPS-Lite v0.1.0 does not publish a wheel or source-distribution asset. Clone
-the repository to obtain the executable example, then install the exact
-released commit into a new virtual environment:
+MOPS-Lite v0.1.0 does not publish a wheel or source-distribution asset. The
+`golden-path-v1` tag fixes the walkthrough and executable example reviewed
+against that release. Use the commands for your platform to clone that tag,
+create a new virtual environment, install the exact released SDK commit and
+run the example without activating the environment.
+
+On macOS or Linux:
 
 ```bash
-git clone https://github.com/mopsprotocol/mops-lite.git
+git clone --branch golden-path-v1 --depth 1 https://github.com/mopsprotocol/mops-lite.git
 cd mops-lite
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install \
+python3 -m venv .venv
+.venv/bin/python -m pip install \
   "git+https://github.com/mopsprotocol/mops-lite.git@de1f3c14faa3b9235987f5625d3033703f95a017"
-python examples/golden_path.py
+.venv/bin/python examples/golden_path.py
 ```
 
-On Windows PowerShell, replace the activation command with:
+On Windows PowerShell:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+git clone --branch golden-path-v1 --depth 1 https://github.com/mopsprotocol/mops-lite.git
+Set-Location mops-lite
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "git+https://github.com/mopsprotocol/mops-lite.git@de1f3c14faa3b9235987f5625d3033703f95a017"
+.\.venv\Scripts\python.exe examples\golden_path.py
 ```
 
 Python 3.9 or later and Git are required. The installed package is the tagged
-release; the repository checkout supplies only the walkthrough and executable
-example.
+release; the fixed repository checkout supplies only the walkthrough and
+executable example.
 
 ## Governed operation path
 
@@ -47,6 +54,18 @@ Every operation below is submitted as a complete Request to
 | 3 | `QUERY` the Namespace | `OK`; the complete authoritative updated State is returned |
 | 4 | `HISTORY` the Namespace | `OK`; exactly two ordered canonical Commit Records are returned |
 | 5 | `UPDATE` with `schemaVersion: "2.0"` | `INVALID / SchemaError`; State and history remain unchanged |
+
+The rejected UPDATE must return this complete ErrorObject:
+
+```json
+{
+  "status": "INVALID",
+  "error": {
+    "class": "SchemaError",
+    "message": "UPDATE schemaVersion must equal the active binding '1.0'"
+  }
+}
+```
 
 The example uses the Namespace `personal/preferences/communication`, fixed
 timestamps and a temporary JSONL store. The store is removed automatically at
@@ -88,7 +107,7 @@ UPDATE   OK  partial State transition verified
 QUERY    OK  authoritative State verified
 HISTORY  OK  2 ordered Commit Records verified
 REJECT   INVALID / SchemaError
-IMMUTABLE OK  State and history unchanged after rejection
+UNCHANGED OK  State and history unchanged after rejection
 Golden Path completed successfully
 ```
 
@@ -119,14 +138,18 @@ This walkthrough does not establish:
 
 ## Troubleshooting
 
-- **`ModuleNotFoundError: No module named 'mops_lite'`:** activate the virtual
-  environment and rerun the pinned `python -m pip install` command.
-- **`examples/golden_path.py` is missing:** update the repository checkout. The
-  original `v0.1.0` tag contains the released package but predates this
-  walkthrough.
+- **`ModuleNotFoundError: No module named 'mops_lite'`:** rerun the pinned
+  install command using the virtual environment's Python executable shown for
+  your platform.
+- **The `golden-path-v1` tag cannot be found:** confirm that the public reviewer
+  tag has been published before starting. Do not substitute moving `main`; the
+  original `v0.1.0` tag contains the SDK but predates this walkthrough.
 - **Git is unavailable during installation:** install Git before rerunning the
   pinned command; direct installation from the release commit depends on it.
 - **The Python version is rejected:** use Python 3.9 or later, as declared by
   MOPS-Lite v0.1.0.
+- **The script reports that assertions are disabled:** rerun it without
+  Python's `-O` or `PYTHONOPTIMIZE` option. Assertions are part of the
+  verification path.
 - **A local modification reports pre-existing history:** run the unmodified
   example. Its default temporary store is new for every execution.
