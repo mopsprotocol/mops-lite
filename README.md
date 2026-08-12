@@ -29,6 +29,12 @@ MOPS-Lite is intentionally small. It is a reference SDK and developer starting p
 
 ## Start here
 
+For a clean, self-checking technical review, run the
+[10-Minute Golden Path Walkthrough](docs/golden-path.md). It exercises
+`COMMIT → UPDATE → QUERY → HISTORY` through the canonical
+`execute(request)` boundary, recomputes StateHashes and CommitIDs, and verifies
+that a rejected UPDATE leaves State and history unchanged.
+
 For local evaluation:
 
 ```bash
