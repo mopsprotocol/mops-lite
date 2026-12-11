@@ -6,7 +6,7 @@ The repository is licensed under the Apache License 2.0. Unless explicitly state
 
 ## Contribution principles
 
-Good v0.1.0 contributions are:
+Good contributions to the v0.1.x SDK line are:
 
 - narrow and reviewable;
 - backed by tests where behaviour changes;

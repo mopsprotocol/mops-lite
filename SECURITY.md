@@ -4,9 +4,7 @@ MOPS-Lite is a reference SDK and developer starting point. Reports may relate to
 
 ## Supported versions
 
-The current supported review line is:
-
-- mops-lite v0.1.0
+The current supported review line is MOPS-Lite v0.1.x. Prefer v0.1.1 for new evaluations; v0.1.0 remains the historical rc4-pinned review baseline and is affected by the retrieval-time StateHash verification gap.
 
 Earlier pre-release states are historical unless explicitly referenced by a maintained release branch or tag.
 
