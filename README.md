@@ -113,6 +113,12 @@ The default `LocalJSONStore` reads both history and the current Namespace head f
 
 The non-conformance characterisation tests in [`tests/test_known_limitation_localjson_rollback.py`](tests/test_known_limitation_localjson_rollback.py) demonstrate both cases: QUERY and HISTORY return `OK` with the earlier State and one-record history, including when opened by a new client. This is a limitation of this reference storage configuration. Whether rollback detection belongs at the protocol level is an open review question. Deployments requiring rollback detection need an independently protected checkpoint or equivalent external assurance mechanism.
 
+## LocalJSONStore REDACT and historical plaintext boundary
+
+A successful `DELETE` or `REDACT` through the reference client commits a terminal canonical `null` State, so ordinary QUERY no longer returns the prior State. The default `LocalJSONStore` nevertheless appends unencrypted JSONL envelopes and does **not** remove or encrypt previously persisted State payloads. Earlier plaintext therefore remains readable by anyone with raw access to the store file. Removing the terminal DELETE/REDACT record can also expose that earlier State through QUERY again, as observed in an informal maintainer test; this is **not** yet an independent agmi result.
+
+Do not interpret the adapter's successful `REDACT` response as physical erasure, cryptographic shredding, or protection against file-level access and rollback. Deployments requiring stronger confidentiality or irreversible historical-payload unavailability need separate protected storage, encryption/key management, and applicable retention controls. MOPS v1.0-rc4 § 5.3.6 defines an authoritative null tombstone and permits cryptographic shredding without altering historical Commit Records; how the reference adapter's limitations relate to broader redaction assurance obligations remains a question for technical review.
+
 ## Package metadata
 
 - Package name: `mops-lite`
