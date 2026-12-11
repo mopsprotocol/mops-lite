@@ -107,6 +107,12 @@ print(response["state"])
 
 `LocalJSONStore` serialises compare-and-append operations only among adapters using the same resolved file path within one Python process. It MUST NOT be shared by independent worker processes. Multi-process or distributed deployments require a transactional storage adapter that provides atomic compare-and-append across every writer.
 
+## LocalJSONStore rollback-detection boundary
+
+The default `LocalJSONStore` reads both history and the current Namespace head from the same local JSONL file. It has no independently trusted checkpoint of the latest accepted head. Restoring an earlier, internally consistent copy of the entire file can therefore hide later accepted transitions without triggering an error from QUERY or HISTORY. The same applies if only the newest records are removed from the end of the file.
+
+The non-conformance characterisation tests in [`tests/test_known_limitation_localjson_rollback.py`](tests/test_known_limitation_localjson_rollback.py) demonstrate both cases: QUERY and HISTORY return `OK` with the earlier State and one-record history, including when opened by a new client. This is a limitation of this reference storage configuration. Whether rollback detection belongs at the protocol level is an open review question. Deployments requiring rollback detection need an independently protected checkpoint or equivalent external assurance mechanism.
+
 ## Package metadata
 
 - Package name: `mops-lite`
