@@ -109,7 +109,7 @@ print(response["state"])
 
 ## Retrieval-time StateHash verification
 
-MOPS v1.0-rc4 requires adapters to validate stored StateHash values on retrieval and to reject mismatched or tampered StateInstances (§§ 3.5.2, 3.6.7, 3.6.9). **MOPS-Lite v0.1.0 does not perform this check**: its adapters return stored State without comparing it with the stored StateHash, so an edited current State can be served by QUERY with `OK`. This is a confirmed conformance gap in v0.1.0. The correction described below is proposed for the v0.1.1 maintenance release.
+MOPS v1.0-rc4 requires adapters to validate stored StateHash values on retrieval and to reject mismatched or tampered StateInstances (§§ 3.5.2, 3.6.7, 3.6.9). **MOPS-Lite v0.1.0 does not perform this check**: its adapters return stored State without comparing it with the stored StateHash, so an edited current State can be served by QUERY with `OK`. This is a confirmed conformance gap in v0.1.0. MOPS-Lite v0.1.1 corrects this gap.
 
 With this correction, both bundled adapters (`LocalJSONStore` and `InMemoryStore`) recompute a temporary StateHash for every persisted envelope of a Namespace whenever that Namespace is retrieved, including inside the compare-and-append critical section, and compare it with the stored, authoritative value. A mismatch is reported as `ERROR` / `ExecutionError`; QUERY, HISTORY and mutations on the affected Namespace fail closed, nothing is appended, and stored records are never repaired or rewritten. Other Namespaces remain readable. A stored record that cannot be decoded, parsed, or attributed to a Namespace valid under the canonical grammar fails the whole store closed, because it may belong to any Namespace. Verifying the whole Namespace on every retrieval is a conservative reference-adapter policy whose cost grows with history length; it is not a claim that rc4 prescribes that strategy for production adapters.
 
@@ -130,7 +130,7 @@ Do not interpret the adapter's successful `REDACT` response as physical erasure,
 ## Package metadata
 
 - Package name: `mops-lite`
-- Version: `0.1.0`
+- Version: `0.1.1`
 - Python: `>=3.9`
 - Licence: Apache-2.0
 
