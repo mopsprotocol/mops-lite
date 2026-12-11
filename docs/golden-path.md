@@ -9,6 +9,8 @@ The package under test is pinned to the released MOPS-Lite v0.1.0 commit:
 
 `de1f3c14faa3b9235987f5625d3033703f95a017`
 
+**Maintenance note:** This walkthrough intentionally preserves the original v0.1.0 reviewer pairing for reproducibility; for new evaluations, prefer [MOPS-Lite v0.1.1](https://github.com/mopsprotocol/mops-lite/releases/tag/v0.1.1), which corrects the v0.1.0 retrieval-time StateHash verification gap.
+
 ## Clean installation
 
 MOPS-Lite v0.1.0 does not publish a wheel or source-distribution asset. The
