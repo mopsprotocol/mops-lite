@@ -5,7 +5,13 @@ import os
 import threading
 from typing import Dict, List, Optional
 
-from .base import StorageAdapter, assert_append_precondition
+from .base import (
+    StorageAdapter,
+    StorageIntegrityError,
+    assert_append_precondition,
+    envelope_namespace,
+    verify_namespace_integrity,
+)
 
 
 _LOCKS_GUARD = threading.Lock()
@@ -44,18 +50,45 @@ class LocalJSONStore(StorageAdapter):
                 with open(self.path, "w", encoding="utf-8"):
                     pass
 
-    @staticmethod
-    def _matches(envelope: Dict, namespace: str) -> bool:
-        commit_record = envelope.get("commitRecord") or {}
-        return commit_record.get("namespace") == namespace
-
     def _read_records_unlocked(self) -> List[Dict]:
+        # A line that cannot be decoded, parsed or attributed to a valid
+        # Namespace may be any Namespace's record. Fail closed for the whole
+        # store rather than silently skipping it. Decoding and parse failures
+        # are ValueError subclasses; they are converted so the canonical
+        # boundary reports storage corruption as ERROR / ExecutionError, not
+        # as an invalid request.
         records: List[Dict] = []
-        with open(self.path, "r", encoding="utf-8") as handle:
-            for line in handle:
-                line = line.strip()
-                if line:
-                    records.append(json.loads(line))
+        line_number = 0
+        try:
+            with open(self.path, "r", encoding="utf-8") as handle:
+                for line_number, line in enumerate(handle, start=1):
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        envelope = json.loads(line)
+                    except ValueError as exc:
+                        # JSONDecodeError and any other parser-originated
+                        # ValueError (e.g. integer-length limits) are storage
+                        # faults, not request faults.
+                        raise StorageIntegrityError(
+                            f"Persisted store line {line_number} cannot be decoded as JSON"
+                        ) from exc
+                    envelope_namespace(envelope)
+                    records.append(envelope)
+        except UnicodeDecodeError as exc:
+            raise StorageIntegrityError(
+                f"Persisted store is not valid UTF-8 (after line {line_number})"
+            ) from exc
+        return records
+
+    def _namespace_records_unlocked(self, namespace: str) -> List[Dict]:
+        records = [
+            envelope
+            for envelope in self._read_records_unlocked()
+            if envelope_namespace(envelope) == namespace
+        ]
+        verify_namespace_integrity(records)
         return records
 
     def append_record(self, record: Dict) -> None:
@@ -65,10 +98,10 @@ class LocalJSONStore(StorageAdapter):
             raise ValueError("Commit Record namespace is missing or invalid")
 
         with self._lock:
-            current = None
-            for envelope in self._read_records_unlocked():
-                if self._matches(envelope, namespace):
-                    current = envelope
+            # Verify inside the same critical section as the head comparison
+            # and append, so nothing is appended on top of a corrupted head.
+            history = self._namespace_records_unlocked(namespace)
+            current = history[-1] if history else None
             assert_append_precondition(current, record)
 
             encoded = json.dumps(record, ensure_ascii=False, allow_nan=False)
@@ -79,16 +112,9 @@ class LocalJSONStore(StorageAdapter):
 
     def get_history(self, namespace: str, key: Optional[str] = None) -> List[Dict]:
         with self._lock:
-            return [
-                envelope
-                for envelope in self._read_records_unlocked()
-                if self._matches(envelope, namespace)
-            ]
+            return self._namespace_records_unlocked(namespace)
 
     def get_head(self, namespace: str, key: Optional[str] = None) -> Optional[Dict]:
         with self._lock:
-            head = None
-            for envelope in self._read_records_unlocked():
-                if self._matches(envelope, namespace):
-                    head = envelope
-            return head
+            history = self._namespace_records_unlocked(namespace)
+            return history[-1] if history else None

@@ -1,4 +1,4 @@
-from .base import StorageAdapter, StorageConflictError
+from .base import StorageAdapter, StorageConflictError, StorageIntegrityError
 from .in_memory import InMemoryStore
 from .local_json import LocalJSONStore
 
@@ -7,4 +7,5 @@ __all__ = [
     "LocalJSONStore",
     "StorageAdapter",
     "StorageConflictError",
+    "StorageIntegrityError",
 ]
